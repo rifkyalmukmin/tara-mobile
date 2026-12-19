@@ -70,11 +70,13 @@ class _NavItem extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Center(
+      child: Align(
+        alignment: Alignment.center,
+        heightFactor: 1,
         child: selected
             ? Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
+                  horizontal: 10,
                   vertical: 7,
                 ),
                 decoration: BoxDecoration(
@@ -85,7 +87,7 @@ class _NavItem extends StatelessWidget {
               )
             : Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
+                  horizontal: 10,
                   vertical: 7,
                 ),
                 child: _content(foreground),
@@ -102,6 +104,8 @@ class _NavItem extends StatelessWidget {
         const SizedBox(height: 3),
         Text(
           item.label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: 11,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
